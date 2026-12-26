@@ -1,0 +1,953 @@
+/* =========================================================
+   GELATERIA TOMASELLI — RESPONSIVE STYLESHEET
+   ========================================================= */
+
+:root {
+    --red: #9e2929;
+    --dark-red: #742020;
+    --green: #355b45;
+    --cream: #f7f4ed;
+    --white: #fff;
+    --text: #333;
+    --muted: #777;
+    --surface: #eee9df;
+    --border: #e8e3d9;
+    --button-radius: 999px;
+    --button-padding: 11px 24px;
+    --button-font-size: 14px;
+    --shadow: 0 5px 20px rgba(0, 0, 0, .08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    overflow-x: hidden;
+    background: var(--cream);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* Navigation */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 7%;
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .07);
+}
+
+.nav-logo {
+    flex: 0 0 auto;
+}
+
+.nav-logo img {
+    width: 125px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px 24px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--red);
+}
+
+/* Shared button system: links and all game controls */
+.hero-button,
+.map-link,
+.game-controls button,
+.game-submit button,
+.mobile-controls button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: var(--button-padding);
+    border: 2px solid var(--red);
+    border-radius: var(--button-radius);
+    background: var(--red);
+    color: var(--white);
+    cursor: pointer;
+    font-size: var(--button-font-size);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.hero-button:hover,
+.map-link:hover,
+.game-controls button:hover,
+.game-submit button:not(:disabled):hover,
+.mobile-controls button:hover {
+    transform: translateY(-2px);
+    border-color: var(--dark-red);
+    background: var(--dark-red);
+    color: var(--white);
+}
+
+.hero-button:focus-visible,
+.map-link:focus-visible,
+button:focus-visible,
+.nav-links a:focus-visible,
+footer a:focus-visible {
+    outline: 3px solid #c99b52;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+    transform: none;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* Hero */
+.hero {
+    padding: 75px 20px 85px;
+    background: linear-gradient(135deg, #f1e7d6, #fffaf0);
+    text-align: center;
+}
+
+.hero > img {
+    width: 220px;
+    height: 110px;
+    margin: 0 auto 15px;
+    object-fit: contain;
+}
+
+.hero h1 {
+    margin-bottom: 10px;
+    color: var(--red);
+    font-size: clamp(30px, 5vw, 48px);
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* Sections and headings */
+.section {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 65px 7%;
+}
+
+.section-title {
+    margin-bottom: 12px;
+    color: var(--red);
+    font-size: clamp(27px, 3.5vw, 34px);
+    line-height: 1.25;
+    text-align: center;
+}
+
+.section-description {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Story */
+.story {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 40px;
+}
+
+.story h2 {
+    margin-bottom: 15px;
+    color: var(--red);
+    font-size: 30px;
+    line-height: 1.25;
+}
+
+.story p {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.story img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Flavours */
+.flavours-section {
+    max-width: 1200px;
+}
+
+.flavour-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 900px);
+    justify-content: center;
+}
+
+.flavour-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+}
+
+.flavour-card h4 {
+    margin: 22px 0 8px;
+    color: var(--green);
+    font-size: 17px;
+}
+
+.flavour-card ul {
+    margin-bottom: 12px;
+    padding-left: 22px;
+    color: #555;
+}
+
+.flavour-card li {
+    padding: 2px 0;
+    font-size: 14px;
+}
+
+/* Cinnamon roll */
+.cinnamon-roll-section {
+    max-width: none;
+    background: var(--surface);
+}
+
+.cinnamon-roll-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1200px;
+    align-items: center;
+    gap: 40px;
+    margin: auto;
+}
+
+.cinnamon-roll-content .section-title {
+    color: var(--green);
+    text-align: left;
+}
+
+.cinnamon-roll-content p:not(.eyebrow) {
+    max-width: 540px;
+    color: #555;
+}
+
+.eyebrow {
+    margin-bottom: 8px;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.cinnamon-roll-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Cards and location grids */
+.location-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 28px;
+}
+
+.card {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .06);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+}
+
+.card > img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+}
+
+.card-content {
+    padding: 23px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: var(--red);
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+.card p {
+    margin-bottom: 9px;
+    color: #666;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.card strong {
+    color: var(--text);
+}
+
+#gelaterias .card {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+}
+
+#gelaterias .card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#gelaterias .card-content p {
+    width: 100%;
+}
+
+#gelaterias .card-content .map-link {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.location-tag {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #e8eee8;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Automaselli */
+.automasselli {
+    background: var(--surface);
+}
+
+.automasselli .section-title,
+.automasselli .card h3 {
+    color: var(--green);
+}
+
+.automasselli .location-tag {
+    background: #e5eee7;
+}
+
+/* Map links use the same dimensions and interaction style as buttons */
+.map-link {
+    margin-top: 12px;
+    border-color: var(--red);
+}
+
+/* Snake game */
+.game-section {
+    max-width: 1100px;
+    text-align: center;
+}
+
+.game-container,
+.leaderboard {
+    width: 100%;
+    max-width: 760px;
+    margin-right: auto;
+    margin-left: auto;
+    border: 1px solid rgba(53, 91, 69, .1);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.game-container {
+    margin-top: 30px;
+    margin-bottom: 60px;
+    padding: 25px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.score-box {
+    min-width: 125px;
+    padding: 12px 30px;
+    border-radius: 12px;
+    background: var(--cream);
+}
+
+.score-box span,
+.score-box strong {
+    display: block;
+}
+
+.score-box span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.score-box strong {
+    color: var(--red);
+    font-size: 25px;
+}
+
+#game {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    margin: 0 auto;
+    border: 3px solid var(--green);
+    border-radius: 10px;
+    background: #f1eee5;
+}
+
+.game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.game-instructions {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.mobile-controls {
+    display: none;
+    margin-top: 20px;
+    touch-action: manipulation;
+}
+
+.mobile-controls button {
+    min-width: 52px;
+    min-height: 48px;
+    margin: 4px;
+    padding: 10px 16px;
+}
+
+.game-submit {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #eee;
+}
+
+.game-submit h3 {
+    color: var(--red);
+}
+
+.game-submit p {
+    margin: 8px 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.game-submit input {
+    width: 220px;
+    max-width: 100%;
+    min-height: 44px;
+    margin: 12px 5px;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: var(--button-radius);
+    outline-color: var(--red);
+}
+
+.game-submit input:disabled {
+    background: #f0eee9;
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+/* Leaderboard */
+.leaderboard {
+    padding: clamp(20px, 4vw, 36px);
+}
+
+.leaderboard-heading {
+    text-align: center;
+}
+
+.leaderboard-eyebrow {
+    margin-bottom: 5px;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.leaderboard h2 {
+    color: var(--red);
+    font-size: clamp(25px, 4vw, 34px);
+    line-height: 1.2;
+}
+
+.leaderboard-description {
+    margin: 9px 0 25px;
+    color: var(--muted);
+}
+
+.reward-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.reward-card {
+    display: flex;
+    min-height: 125px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 18px 12px;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.reward-gold {
+    border: 1px solid #f0dfb8;
+    background: #fff5dc;
+}
+
+.reward-green {
+    border: 1px solid #d6e2d5;
+    background: #eaf0e9;
+}
+
+.reward-rank {
+    color: #6c6c60;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.reward-card strong {
+    color: var(--red);
+    font-size: clamp(23px, 4vw, 29px);
+    line-height: 1.3;
+}
+
+.reward-caption {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.leaderboard-list-wrap {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.leaderboard-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: var(--cream);
+}
+
+.leaderboard-list-heading h3 {
+    color: var(--text);
+    font-size: 16px;
+}
+
+.leaderboard-points-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.leaderboard-row {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) 75px 78px;
+    min-height: 66px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #f0eee9;
+    background: var(--white);
+}
+
+.leaderboard-row:last-child {
+    border-bottom: 0;
+}
+
+.leaderboard-rank {
+    color: #555;
+    font-size: 15px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.leaderboard-player-info {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.leaderboard-player {
+    overflow: hidden;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.leaderboard-source {
+    color: #999;
+    font-size: 10px;
+}
+
+.leaderboard-score {
+    color: var(--green);
+    font-size: 13px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.leaderboard-prize {
+    justify-self: end;
+    min-width: 72px;
+    padding: 5px 7px;
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.reward-10 .leaderboard-prize {
+    background: #fff1d0;
+}
+
+.reward-5 .leaderboard-prize {
+    background: #eaf0e9;
+    color: var(--green);
+}
+
+.leaderboard-empty,
+.leaderboard-loading {
+    padding: 24px 12px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.demo-notice {
+    margin-top: 18px;
+    color: #888;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.demo-notice strong {
+    color: #666;
+}
+
+/* Footer */
+footer {
+    padding: 35px 20px;
+    background: #282d29;
+    color: var(--white);
+    text-align: center;
+}
+
+footer img {
+    width: 130px;
+    height: 65px;
+    margin: 0 auto 15px;
+    padding: 8px;
+    border-radius: 5px;
+    background: var(--white);
+    object-fit: contain;
+}
+
+footer p {
+    margin: 5px;
+    color: #ccc;
+    font-size: 13px;
+}
+
+footer a {
+    color: #e9c9a0;
+    text-decoration: none;
+}
+
+/* Responsive layouts */
+@media (max-width: 900px) {
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 8px 16px;
+    }
+
+    .story,
+    .cinnamon-roll-content {
+        gap: 28px;
+    }
+}
+
+@media (max-width: 750px) {
+    .section {
+        padding: 45px 5%;
+    }
+
+    .story,
+    .cinnamon-roll-content {
+        grid-template-columns: 1fr;
+    }
+
+    .story img,
+    .cinnamon-roll-image {
+        max-height: 320px;
+    }
+
+    .location-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mobile-controls {
+        display: block;
+    }
+
+    .game-info {
+        gap: 10px;
+    }
+
+    .score-box {
+        padding: 10px 20px;
+    }
+
+    .game-container {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    html {
+        scroll-padding-top: 150px;
+    }
+
+    nav {
+        padding: 12px 4%;
+    }
+
+    .nav-links {
+        gap: 7px 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 55px 18px 60px;
+    }
+
+    .hero > img {
+        width: 180px;
+        height: 90px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 290px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero-button {
+        width: 100%;
+    }
+
+    .game-container {
+        padding: 14px;
+    }
+
+    .game-controls button {
+        flex: 1 1 130px;
+    }
+
+    .leaderboard {
+        padding: 18px 12px;
+    }
+
+    .reward-grid {
+        gap: 9px;
+    }
+
+    .reward-card {
+        min-height: 112px;
+        padding: 13px 6px;
+    }
+
+    .leaderboard-row {
+        grid-template-columns: 28px minmax(0, 1fr) 55px 64px;
+        gap: 5px;
+        padding: 10px 7px;
+    }
+
+    .leaderboard-player {
+        font-size: 12px;
+    }
+
+    .leaderboard-source {
+        font-size: 9px;
+    }
+
+    .leaderboard-score {
+        font-size: 11px;
+    }
+
+    .leaderboard-prize {
+        min-width: 61px;
+        padding: 5px 3px;
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 380px) {
+    .leaderboard-row {
+        grid-template-columns: 25px minmax(0, 1fr) 48px 58px;
+        gap: 4px;
+        padding-right: 5px;
+        padding-left: 5px;
+    }
+
+    .leaderboard-score {
+        font-size: 10px;
+    }
+
+    .leaderboard-prize {
+        min-width: 55px;
+        font-size: 8px;
+    }
+
+    .score-box {
+        min-width: 0;
+        padding: 9px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
